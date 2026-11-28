@@ -1,0 +1,25 @@
+:root {
+  --c-primary: #c8322b;
+  --c-primary-dark: #a52620;
+  --c-primary-soft: #fdf1ef;
+  --c-secondary: #1f4e79;
+  --c-gold: #d4a24c;
+
+  --c-text: #1a1a1a;
+  --c-text-2: #666666;
+  --c-text-3: #999999;
+  --c-bg: #f5f5f5;
+  --c-surface: #ffffff;
+  --c-border: #ececec;
+
+  --radius: 8px;
+  --radius-lg: 12px;
+  --gap: 12px;
+  --page-x: 16px;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-pop: 0 6px 20px rgba(0, 0, 0, 0.12);
+
+  --tabbar-h: 56px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
