@@ -29,7 +29,7 @@ const routes: RouteRecordRaw[] = [
     path: '/my-plan',
     name: 'my-plan',
     component: () => import('@/views/MyPlanView.vue'),
-    meta: { tab: 'plan', title: '我的行程 · 北京旅行攻略' },
+    meta: { tab: 'my', title: '我的行程 · 北京旅行攻略' },
   },
   {
     path: '/tips',

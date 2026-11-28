@@ -139,7 +139,24 @@ await goto('/category', 'v-category')
 await goto('/my-plan', 'v-myplan')
 await goto('/tips', 'v-tips')
 
-// 8. 横向溢出检查
+// 8. 底部 TabBar 高亮与跳转一致性
+for (const [label, expectPath] of [
+  ['首页', '#/'],
+  ['分类', '#/category'],
+  ['行程', '#/plan'],
+  ['我的', '#/my-plan'],
+]) {
+  await page.locator('.tabbar .tab', { hasText: label }).click()
+  await page.waitForTimeout(500)
+  const active = await page.locator('.tabbar .tab.on').innerText()
+  const hash = await page.evaluate(() => location.hash)
+  const ok = active.trim() === label && hash === expectPath
+  console.log(
+    `TabBar「${label}」-> ${hash} | 高亮=${active.trim()} ${ok ? '✓' : '✗ 不一致'}`,
+  )
+}
+
+// 9. 横向溢出检查
 console.log('横向溢出检查:', JSON.stringify(await pickGeometry()))
 console.log('控制台错误:', errors.length ? errors : '无')
 await browser.close()
